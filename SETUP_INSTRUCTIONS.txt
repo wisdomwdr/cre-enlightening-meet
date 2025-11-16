@@ -1,0 +1,134 @@
+CRE ENLIGHTNING MEET - Registration Website Setup Instructions
+================================================================
+
+PREREQUISITES:
+--------------
+1. Node.js (Download from https://nodejs.org/)
+2. MySQL Server (Download from https://dev.mysql.com/downloads/mysql/)
+
+SETUP STEPS:
+------------
+
+Step 1: Install Dependencies
+-----------------------------
+Open a terminal/command prompt in this folder and run:
+   npm install
+
+This will install all required packages (Express, MySQL2, CORS, Body-Parser)
+
+
+Step 2: Configure MySQL Database
+---------------------------------
+1. Start your MySQL server
+2. Open server.js and update the database configuration if needed:
+   
+   const dbConfig = {
+       host: 'localhost',
+       user: 'root',
+       password: '',  // Add your MySQL password here if you have one
+       database: 'cre_enlightening_meet'
+   };
+
+3. The database and table will be created automatically when you start the server
+
+
+Step 3: Configure Program Date
+-------------------------------
+Open script.js and set your program date and time on line 2:
+   const programDate = new Date('2025-12-31 10:00:00').getTime();
+   
+Change '2025-12-31 10:00:00' to your actual program date and time
+
+
+Step 4: Start the Server
+-------------------------
+Run:
+   npm start
+
+OR:
+   node server.js
+
+You should see:
+   "Database initialized successfully"
+   "Server is running on http://localhost:3000"
+
+
+Step 5: Access the Website
+---------------------------
+Open your web browser and go to:
+   http://localhost:3000/index.html
+
+
+FEATURES:
+---------
+✓ Live countdown timer to program start
+✓ Dynamic form validation (submit button appears only when all fields are valid)
+✓ Phone number validation (exactly 10 digits, numbers only)
+✓ Conditional fields:
+  - Shows "Stream" field when +1 or +2 is selected
+  - Shows "Course Name" field when "Other" is selected
+✓ Professional white and green design
+✓ Fully responsive for mobile devices
+✓ Success message in Arabic and English after submission
+✓ All data stored in MySQL database
+
+
+DATABASE STRUCTURE:
+-------------------
+Database: cre_enlightening_meet
+Table: registrations
+
+Columns:
+- id (Auto-increment primary key)
+- name
+- phone
+- gender
+- class
+- stream (nullable)
+- course_name (nullable)
+- year
+- institution
+- native_place
+- registration_date
+- created_at (timestamp)
+
+
+VIEW REGISTRATIONS:
+-------------------
+To view all registrations, you can access:
+   http://localhost:3000/api/registrations
+
+This will return JSON data of all registrations.
+
+
+TROUBLESHOOTING:
+----------------
+If you get "Cannot connect to database":
+- Make sure MySQL server is running
+- Check your MySQL username and password in server.js
+- Verify MySQL is running on localhost:3306
+
+If you get "Port 3000 already in use":
+- Change PORT in server.js to another number (e.g., 3001)
+- Update the URL in script.js accordingly
+
+If form doesn't submit:
+- Check browser console for errors (F12)
+- Make sure the server is running
+- Verify you're accessing via http://localhost:3000/index.html
+
+
+CUSTOMIZATION:
+--------------
+- Change colors: Edit styles.css
+- Modify countdown date: Edit script.js line 2
+- Add/remove form fields: Edit index.html, script.js, and server.js
+- Database settings: Edit server.js dbConfig section
+
+
+SUPPORT:
+--------
+For issues, check:
+1. Browser console (F12 → Console tab)
+2. Server terminal for error messages
+3. MySQL connection status
